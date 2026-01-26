@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raphael Corros | Systems Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: '#4F46E5', // Indigo
+                        dark: '#111827',
+                        paper: '#F3F4F6'
+                    },
+                    boxShadow: {
+                        'hard': '4px 4px 0px 0px #111827', // The "Hard" shadow effect
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Sidebar layout adjustments */
+        @media (min-width: 1024px) {
+            .main-content { margin-left: 20rem; } /* Leaves space for sidebar */
+        }
+        
+        /* Print Styles - Crucial for the Binder Requirement */
+        @media print {
+            aside { display: none !important; } /* Hide Sidebar */
+            .main-content { margin-left: 0 !important; width: 100% !important; padding: 0 !important; }
+            body { background: white; color: black; }
+            .no-print { display: none !important; }
+            .print-break { page-break-inside: avoid; }
+            .print-header { display: block !important; margin-bottom: 2rem; border-bottom: 2px solid black; }
+            a { text-decoration: none; color: black; }
+            .shadow-hard { box-shadow: none !important; border: 1px solid #000 !important; }
+            .bg-paper { background-color: white !important; } /* Save ink */
+        }
+    </style>
+</head>
+<body class="bg-paper text-dark font-sans antialiased" x-data="{ openSignature: false }">
+
+    <div class="print-header hidden pb-4">
+        <h1 class="text-4xl font-bold font-mono">RAPHAEL CORROS</h1>
+        <p class="text-lg">Systems Developer & IT Strategist</p>
+        <p class="text-sm mt-2">raphael.corros@student.edu | Portfolio Defense 2026</p>
+    </div>
+
+    <aside class="fixed top-0 left-0 w-80 h-screen bg-white border-r-4 border-dark hidden lg:flex flex-col justify-between z-50 p-8">
+        <div>
+            <div class="w-32 h-32 mx-auto mb-6 border-4 border-dark overflow-hidden shadow-hard bg-gray-200">
+                <img src="formal_photo.jpeg" alt="Raphael Corros" class="w-full h-full object-cover">
+            </div>
+            
+            <div class="text-center mb-8">
+                <h1 class="text-2xl font-black uppercase tracking-tighter">Raphael<br>Corros</h1>
+                <p class="font-mono text-brand text-sm mt-2">&lt;Systems_Dev /&gt;</p>
+            </div>
+
+            <nav class="space-y-4 font-mono font-bold">
+                <a href="#home" class="block py-2 px-4 hover:bg-brand hover:text-white border-2 border-transparent hover:border-dark hover:shadow-hard transition-all">01. HOME</a>
+                <a href="#documents" class="block py-2 px-4 hover:bg-brand hover:text-white border-2 border-transparent hover:border-dark hover:shadow-hard transition-all">02. DOCUMENTS</a>
+                <a href="#projects" class="block py-2 px-4 hover:bg-brand hover:text-white border-2 border-transparent hover:border-dark hover:shadow-hard transition-all">03. SYSTEMS</a>
+                <a href="#certs" class="block py-2 px-4 hover:bg-brand hover:text-white border-2 border-transparent hover:border-dark hover:shadow-hard transition-all">04. AWARDS</a>
+            </nav>
+        </div>
+
+        <div class="text-xs font-mono text-gray-500">
+            <p>Business Comm.<br>Project 2026</p>
+        </div>
+    </aside>
+
+    <div class="lg:hidden bg-white border-b-4 border-dark p-4 flex justify-between items-center sticky top-0 z-50">
+        <span class="font-black text-xl">R. CORROS</span>
+        <a href="#documents" class="font-mono text-xs bg-dark text-white px-3 py-1">MENU</a>
+    </div>
+
+    <main class="main-content min-h-screen">
+        
+        <section id="home" class="min-h-[80vh] flex flex-col justify-center px-6 lg:px-16 py-20 bg-white border-b-2 border-dashed border-gray-300">
+            <div class="max-w-3xl">
+                <span class="font-mono text-brand font-bold bg-indigo-100 px-2 py-1 mb-4 inline-block">HELLO_WORLD</span>
+                <h2 class="text-5xl lg:text-7xl font-black leading-tight mb-6">
+                    Efficient Code.<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-purple-600">Tangible Results.</span>
+                </h2>
+                <p class="text-xl text-gray-600 mb-8 max-w-xl border-l-4 border-brand pl-4">
+                    I am Raphael Corros. I specialize in building robust information systems that solve logistical problems. My focus is on backend logic, database integrity, and clean user experiences.
+                </p>
+                <div class="flex gap-4 no-print">
+                    <a href="#projects" class="bg-dark text-white font-mono px-6 py-3 border-2 border-dark shadow-hard hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">VIEW SYSTEMS</a>
+                    <a href="Corros - Functional Resume.pdf" target="_blank" class="bg-white text-dark font-mono px-6 py-3 border-2 border-dark shadow-hard hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">RESUME.PDF</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="documents" class="px-6 lg:px-16 py-20 bg-paper">
+            <div class="flex items-end gap-4 mb-10 border-b-4 border-dark pb-4">
+                <h2 class="text-4xl font-black">02. Documents</h2>
+                <span class="font-mono text-gray-500 mb-2">/ Professional Files</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                <a href="Corros - Functional Resume.pdf" target="_blank" class="bg-white p-6 border-2 border-dark shadow-hard hover:-translate-y-2 transition-transform cursor-pointer print-break group">
+                    <div class="w-10 h-10 bg-brand text-white flex items-center justify-center font-bold mb-4 font-mono group-hover:bg-dark">CV</div>
+                    <h3 class="font-bold text-lg">Curriculum Vitae</h3>
+                    <p class="text-sm text-gray-500 mt-2">Full academic and technical history.</p>
+                </a>
+
+                <a href="Corros - Cover Letter.pdf" target="_blank" class="bg-white p-6 border-2 border-dark shadow-hard hover:-translate-y-2 transition-transform cursor-pointer print-break group">
+                    <div class="w-10 h-10 bg-purple-600 text-white flex items-center justify-center font-bold mb-4 font-mono group-hover:bg-dark">CL</div>
+                    <h3 class="font-bold text-lg">Cover Letter</h3>
+                    <p class="text-sm text-gray-500 mt-2">Application for Junior Systems Dev.</p>
+                </a>
+
+                <a href="https://www.linkedin.com/in/raphael-corros-1a42702b1/" target="_blank" class="bg-white p-6 border-2 border-dark shadow-hard hover:-translate-y-2 transition-transform cursor-pointer print-break group">
+                    <div class="w-10 h-10 bg-blue-600 text-white flex items-center justify-center font-bold mb-4 font-mono group-hover:bg-dark">IN</div>
+                    <h3 class="font-bold text-lg">LinkedIn Profile</h3>
+                    <p class="text-sm text-gray-500 mt-2">Professional Network.</p>
+                </a>
+
+                <div @click="openSignature = true" class="bg-white p-6 border-2 border-dark shadow-hard hover:-translate-y-2 transition-transform cursor-pointer print-break group relative">
+                    <div class="w-10 h-10 bg-green-600 text-white flex items-center justify-center font-bold mb-4 font-mono group-hover:bg-dark">@</div>
+                    <h3 class="font-bold text-lg">Email Signature</h3>
+                    <p class="text-sm text-gray-500 mt-2">Click to preview format.</p>
+                    <span class="absolute top-2 right-2 text-[10px] font-mono bg-dark text-white px-2 py-0.5">INTERACTIVE</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="px-6 lg:px-16 py-20 bg-white">
+            <div class="flex items-end gap-4 mb-10 border-b-4 border-dark pb-4">
+                <h2 class="text-4xl font-black">03. Systems</h2>
+                <span class="font-mono text-gray-500 mb-2">/ Technical Development</span>
+            </div>
+
+            <div class="border-2 border-dark p-6 mb-8 shadow-hard bg-paper print-break">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <div class="lg:w-1/2">
+                        <div class="aspect-video bg-gray-300 border-2 border-dashed border-gray-400 flex items-center justify-center">
+                            <span class="font-mono text-gray-500">Insert Dashboard Screenshot Here</span>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 flex flex-col justify-center">
+                        <div class="flex gap-2 mb-4">
+                            <span class="px-2 py-1 bg-brand text-white text-xs font-mono font-bold">PHP</span>
+                            <span class="px-2 py-1 bg-dark text-white text-xs font-mono font-bold">MYSQL</span>
+                        </div>
+                        <h3 class="text-2xl font-black mb-2">Sari-Sari Store Management System</h3>
+                        <p class="text-gray-700 mb-4">
+                            Developed a full-stack solution for a local hardware store to track stock levels in real-time. Reduced manual counting errors by 40%.
+                        </p>
+                        <div class="space-y-1 font-mono text-sm text-gray-600 mb-6">
+                            <p>> Role: Researcher</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+<section id="certs" class="px-6 lg:px-16 py-20 bg-paper">
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                
+                <div>
+                    <h3 class="font-mono font-bold text-xl mb-6 border-b-2 border-dark inline-block">CERTIFICATES & AWARDS</h3>
+                    <ul class="space-y-4">
+                        <li class="bg-white border-2 border-dark p-4 flex flex-col gap-2 print-break shadow-[4px_4px_0px_#ddd]">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-bold leading-tight text-brand">Disaster Emergency Management Training</h4>
+                                <span class="font-mono text-[10px] bg-dark text-white px-2 py-1 ml-2 shrink-0">COMPLETED</span>
+                            </div>
+                            
+                            <p class="text-xs text-gray-700 border-l-2 border-gray-300 pl-3 py-1 font-medium leading-relaxed">
+                                Hands-on Practicum: CPR (Hands Compression Only), Mass Casualty Evacuation, Simulation & Rappelling.
+                            </p>
+                            
+                            <div class="mt-2 pt-2 border-t border-dashed border-gray-300 text-[10px] font-mono text-gray-500 uppercase tracking-tight">
+                                <div class="flex justify-between">
+                                    <span>Date: Dec 9, 2023</span>
+                                    <span>Host: Rescue 177 Corps</span>
+                                </div>
+                                <div class="mt-1">
+                                    @ Filamer Christian University, Roxas City
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- <div>
+                    <h3 class="font-mono font-bold text-xl mb-6 border-b-2 border-dark inline-block">GROUP PROJECTS</h3>
+                    <div class="bg-white border-2 border-dark p-5 print-break">
+                        <h4 class="font-bold text-lg">System Analysis & Design</h4>
+                        <p class="italic text-sm text-gray-600 mb-3">Project: Automated Voting System</p>
+                        <p class="text-sm">My contribution involved creating the Data Flow Diagrams (DFD) and normalizing the database tables to 3NF.</p>
+                    </div>
+                </div> -->
+            </div>
+        </section>
+        
+        <footer class="bg-dark text-white py-12 px-6 lg:px-16 text-center lg:text-left print-break">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h2 class="font-black text-2xl">RAPHAEL CORROS</h2>
+                    <p class="font-mono text-gray-400 text-sm">raphaelcorros@filamer.edu.ph</p>
+                </div>
+                <div class="font-mono text-xs text-gray-500">
+                    &copy; 2026. Built for Business Communication Defense.
+                </div>
+            </div>
+        </footer>
+
+        <div x-show="openSignature" 
+             style="display: none;" 
+             @keydown.escape.window="openSignature = false"
+             class="fixed inset-0 z-50 flex items-center justify-center">
+            
+            <div x-show="openSignature" 
+                 x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                 x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+                 class="absolute inset-0 bg-dark/80 backdrop-blur-sm" @click="openSignature = false"></div>
+
+            <div x-show="openSignature"
+                 x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4 scale-95" x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                 x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0 scale-100" x-transition:leave-end="opacity-0 translate-y-4 scale-95"
+                 class="relative bg-white w-full max-w-lg mx-4 border-4 border-dark shadow-[8px_8px_0px_0px_rgba(255,255,255,0.5)]">
+                
+                <div class="bg-dark text-white px-4 py-2 flex justify-between items-center font-mono select-none">
+                    <span>email_signature_preview.html</span>
+                    <button @click="openSignature = false" class="hover:text-red-400 font-bold">✕</button>
+                </div>
+
+                <div class="p-8">
+                    <p class="font-mono text-gray-400 text-sm mb-6">--<br>Best Regards,</p>
+
+                    <div class="flex gap-6 items-start">
+                        <div class="w-1 bg-brand self-stretch rounded-full"></div>
+                        
+                        <div>
+                            <div class="h-12 mb-3">
+                                <img src="signature.png" alt="Signed" class="h-full object-contain opacity-80" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'font-handwriting text-2xl text-dark\'>Raphael Corros</span>'">
+                            </div>
+
+                            <h2 class="text-2xl font-black uppercase tracking-tight text-dark leading-none">Raphael Corros</h2>
+                            <p class="text-brand font-mono font-bold text-sm mb-4">Junior Systems Developer</p>
+
+                            <div class="text-xs text-gray-600 font-mono space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-dark">E:</span> raphaelcorros@filamer.edu.ph
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-dark">P:</span> +639634647046
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t-2 border-dashed border-gray-200 text-center">
+                        <button @click="openSignature = false" class="font-mono text-xs underline hover:text-brand hover:bg-gray-100 px-3 py-1">Close Preview</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</body>
+</html> 
